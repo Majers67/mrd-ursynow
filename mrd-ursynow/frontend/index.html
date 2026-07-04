@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MRD Ursynów — Platforma Rady</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lexend:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/login.css">
+<link rel="stylesheet" href="/assets/css/layout.css">
+<link rel="stylesheet" href="/assets/css/components.css">
+<link rel="stylesheet" href="/assets/css/modules.css">
+</head>
+<body>
+
+<!-- ============ LOGIN SCREEN ============ -->
+<div id="login-screen">
+  <div class="login-visual">
+    <div class="login-visual__brand">
+      <div class="login-visual__mark">MR</div>
+      <div>
+        <div class="login-visual__brand-text">MRD Ursynów</div>
+        <div class="login-visual__brand-sub">Platforma Rady</div>
+      </div>
+    </div>
+
+    <div class="login-visual__hero">
+      <div class="login-visual__eyebrow">● System aktywny</div>
+      <h1 class="login-visual__title">Wspólne miejsce pracy <em>Młodzieżowej Rady</em> Dzielnicy Ursynów</h1>
+      <p class="login-visual__desc">Zadania, dokumenty, uchwały, głosowania i komunikacja — wszystko czego potrzebuje rada, w jednym miejscu.</p>
+    </div>
+
+    <div class="login-visual__stats">
+      <div>
+        <div class="login-visual__stat-value">5</div>
+        <div class="login-visual__stat-label">Komisji</div>
+      </div>
+      <div>
+        <div class="login-visual__stat-value">8</div>
+        <div class="login-visual__stat-label">Kanałów</div>
+      </div>
+      <div>
+        <div class="login-visual__stat-value">24/7</div>
+        <div class="login-visual__stat-label">Dostępność</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="login-form-side">
+    <div class="login-form-wrap">
+      <h1>Zaloguj się</h1>
+      <p class="login-sub">Wprowadź dane, aby uzyskać dostęp do platformy</p>
+
+      <div class="login-error" id="login-error">
+        <span>⚠️</span>
+        <span id="login-error-text">Błąd logowania</span>
+      </div>
+
+      <form id="login-form">
+        <div class="field">
+          <label class="field-label">Adres email</label>
+          <input type="text" class="field-input" id="login-email" placeholder="email lub nazwa użytkownika" required autocomplete="username">
+        </div>
+        <div class="field">
+          <label class="field-label">Hasło</label>
+          <input type="password" class="field-input" id="login-password" placeholder="••••••••" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg btn-block" id="login-submit">
+          <span id="login-submit-text">Zaloguj się</span>
+        </button>
+      </form>
+
+      <div class="login-demo-box">
+        <strong>Konta demonstracyjne:</strong><br>
+        Admin: <code>admin@mrd-ursynow.pl</code> / <code>Admin123!</code><br>
+        Przewodniczący: <code>przewodniczacy@mrd-ursynow.pl</code> / <code>Radny123!</code>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MAIN APP ============ -->
+<div id="app">
+  <div class="sidebar-scrim" id="sidebar-scrim"></div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="sidebar-brand__mark">MR</div>
+      <div class="sidebar-brand__text">
+        <div class="sidebar-brand__title">MRD Ursynów</div>
+        <div class="sidebar-brand__subtitle">Platforma Rady</div>
+      </div>
+    </div>
+
+    <div class="sidebar-search" id="open-search-btn">
+      <span>🔍</span>
+      <span>Szukaj wszędzie...</span>
+      <kbd>Ctrl K</kbd>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebar-nav">
+      <div class="sidebar-section">
+        <div class="nav-item" data-route="dashboard"><span class="nav-item__icon">🏠</span><span>Dashboard</span></div>
+        <div class="nav-item" data-route="chat"><span class="nav-item__icon">💬</span><span>Komunikator</span><span class="nav-item__badge" id="chat-badge" style="display:none">0</span></div>
+        <div class="nav-item" data-route="tasks"><span class="nav-item__icon">✅</span><span>Zadania</span></div>
+        <div class="nav-item" data-route="calendar"><span class="nav-item__icon">📅</span><span>Kalendarz</span></div>
+        <div class="nav-item" data-route="documents"><span class="nav-item__icon">📁</span><span>Dokumenty</span></div>
+        <div class="nav-item" data-route="notes"><span class="nav-item__icon">📝</span><span>Notatki / Wiki</span></div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-section__label">Rada</div>
+        <div class="nav-item" data-route="resolutions"><span class="nav-item__icon">📜</span><span>Uchwały</span></div>
+        <div class="nav-item" data-route="votes"><span class="nav-item__icon">🗳️</span><span>Głosowania</span></div>
+        <div class="nav-item" data-route="commissions"><span class="nav-item__icon">🧩</span><span>Komisje</span></div>
+        <div class="nav-item" data-route="members"><span class="nav-item__icon">👥</span><span>Radni</span></div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-section__label">Statystyki</div>
+        <div class="nav-item" data-route="analytics"><span class="nav-item__icon">📊</span><span>Analityka</span></div>
+      </div>
+
+      <div class="sidebar-section" id="admin-nav-section" style="display:none">
+        <div class="sidebar-section__label">Administracja</div>
+        <div class="nav-item" data-route="admin"><span class="nav-item__icon">⚙️</span><span>Panel admina</span></div>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-user" id="sidebar-user-btn">
+        <div class="avatar avatar-md" id="sidebar-user-avatar">--</div>
+        <div class="sidebar-user__info">
+          <div class="sidebar-user__name" id="sidebar-user-name">—</div>
+          <div class="sidebar-user__role" id="sidebar-user-role">—</div>
+        </div>
+        <span style="color:var(--text-on-sidebar-dim)">⋯</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn sidebar-toggle" id="sidebar-toggle-btn">☰</button>
+      <div class="topbar-title" id="page-title">Dashboard</div>
+      <div class="topbar-spacer"></div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="theme-toggle-btn" data-tooltip="Zmień motyw">🌙</button>
+        <div class="dropdown">
+          <button class="icon-btn" id="notif-btn" data-tooltip="Powiadomienia">
+            🔔
+            <span class="icon-btn__dot" id="notif-dot" style="display:none"></span>
+          </button>
+          <div class="dropdown-menu" id="notif-dropdown" style="width:340px; max-height:420px; overflow-y:auto;"></div>
+        </div>
+        <button class="icon-btn" id="quick-add-btn" data-tooltip="Szybkie akcje">➕</button>
+      </div>
+    </header>
+
+    <main class="content" id="content">
+      <div class="page-loader"><div class="spinner"></div></div>
+    </main>
+  </div>
+</div>
+
+<!-- ============ GLOBAL MODALS ============ -->
+<div id="modal-root"></div>
+<div class="toast-container" id="toast-container"></div>
+
+<!-- ============ GLOBAL SEARCH ============ -->
+<div class="modal-overlay" id="search-overlay">
+  <div class="modal modal-lg" style="max-height:70vh">
+    <div style="padding:16px 20px; border-bottom:1px solid var(--border-subtle)">
+      <input type="text" id="global-search-input" placeholder="Szukaj wiadomości, dokumentów, zadań, osób..." style="width:100%; border:none; background:transparent; font-size:16px; outline:none; color:var(--text-primary)">
+    </div>
+    <div class="modal-body" id="global-search-results" style="padding-top:10px"></div>
+  </div>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/state.js"></script>
+<script src="/assets/js/utils.js"></script>
+<script src="/assets/js/components.js"></script>
+<script src="/assets/js/socket-client.js"></script>
+<script src="/assets/js/modules/dashboard.js"></script>
+<script src="/assets/js/modules/chat.js"></script>
+<script src="/assets/js/modules/tasks.js"></script>
+<script src="/assets/js/modules/calendar.js"></script>
+<script src="/assets/js/modules/documents.js"></script>
+<script src="/assets/js/modules/notes.js"></script>
+<script src="/assets/js/modules/resolutions.js"></script>
+<script src="/assets/js/modules/votes.js"></script>
+<script src="/assets/js/modules/commissions.js"></script>
+<script src="/assets/js/modules/members.js"></script>
+<script src="/assets/js/modules/analytics.js"></script>
+<script src="/assets/js/modules/admin.js"></script>
+<script src="/assets/js/router.js"></script>
+<script src="/assets/js/app.js"></script>
+</body>
+</html>

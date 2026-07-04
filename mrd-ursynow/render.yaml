@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: mrd-ursynow
+    env: node
+    buildCommand: npm install
+    startCommand: node backend/server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+    disk:
+      name: mrd-data
+      mountPath: /app/data
+      sizeGB: 1
